@@ -1,0 +1,80 @@
+:root{--bg:#F7F4EE;--surface:#FDFBF7;--linen:#EEE8DC;--ink:#13262D;--muted:#5A6A6F;--brass:#A07C38;--line:#E2DBCD;color-scheme:light;
+--pad-l:max(24px,env(safe-area-inset-left,0px));--pad-r:max(24px,env(safe-area-inset-right,0px));
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;overflow-wrap:break-word}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:var(--pad-l);padding-right:var(--pad-r)}
+header{position:absolute;inset:0 0 auto;z-index:5;padding-top:env(safe-area-inset-top,0px);background:rgba(247,244,238,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,5vw,24px);text-decoration:none;font-weight:600;white-space:nowrap}
+nav{display:flex;align-items:center}
+nav a{text-decoration:none;margin-left:26px;font-size:15px;color:var(--muted);padding:10px 0}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;overflow:hidden;min-height:min(720px,100vh);min-height:min(720px,100svh);padding:140px 0 90px;display:flex;align-items:center}
+.photo{position:absolute;top:0;right:0;bottom:0;width:min(56%,980px);background:url(../img/hero.jpg) center 22%/cover no-repeat;
+-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48%),linear-gradient(180deg,#000 62%,transparent 100%);-webkit-mask-composite:source-in;
+mask-image:linear-gradient(90deg,transparent 0,#000 48%),linear-gradient(180deg,#000 62%,transparent 100%);mask-composite:intersect}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(42px,6.2vw,82px);letter-spacing:-.01em;max-width:11ch}
+.hero p{max-width:40ch;color:var(--muted);margin:24px 0 34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;background:var(--brass);color:#fff;padding:0 28px;border-radius:2px;text-decoration:none;font-weight:600;font-size:16px;border:1px solid var(--brass);cursor:pointer;font-family:inherit;transition:filter .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink);margin-left:10px}
+section{padding:clamp(64px,9vw,104px) 0}
+h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 40px}
+.pick{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.opt{background:var(--bg);border:1px solid var(--line);padding:24px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:2px;transition:border-color .2s,background .2s;touch-action:manipulation}
+.opt b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;margin-bottom:4px}
+.opt span{color:var(--muted);font-size:15px}
+.opt:hover,.opt[aria-pressed="true"]{border-color:var(--brass)}
+.opt[aria-pressed="true"]{background:var(--surface);box-shadow:inset 3px 0 0 var(--brass)}
+.go{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.go small{color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.svc{padding:34px 32px 34px 0;border-bottom:1px solid var(--line)}
+.svc:nth-child(odd){border-right:1px solid var(--line)}
+.svc:nth-child(even){padding-left:32px}
+.svc h3{font-size:28px;margin-bottom:8px}
+.svc p{margin:0;color:var(--muted)}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.portrait{width:100%;aspect-ratio:8/9;border-radius:999px 999px 4px 4px;overflow:hidden;border-bottom:4px solid var(--brass)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.facts{display:flex;gap:16px 36px;margin-top:32px;flex-wrap:wrap}
+.facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--brass);line-height:1.1}
+.facts span{font-size:14px;color:var(--muted)}
+.social{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.social p{color:var(--muted);margin:0 auto 28px;max-width:52ch}
+.contact{background:var(--linen);text-align:center}
+.contact p{color:var(--muted);margin:0 auto 32px;max-width:48ch}
+footer{background:var(--linen);color:var(--muted);font-size:14px;padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+@media (max-width:900px){
+.hero{display:block;padding:0 0 56px;min-height:0}
+.photo{position:relative;width:100%;height:min(420px,58vw + 120px);margin-top:calc(72px + env(safe-area-inset-top,0px));background-position:center 30%;
+-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+.hero .wrap{margin-top:-28px}
+.about,.opts,.services{grid-template-columns:1fr}
+.about{gap:36px}.portrait{max-width:340px}
+.svc,.svc:nth-child(even){padding:28px 0;border-right:0!important}
+nav a:not(.cta){display:none}
+nav a.cta{margin-left:0;color:var(--ink);font-weight:600}
+}
+@media (max-width:480px){
+body{font-size:16px}
+.btn,.btn.ghost{width:100%;margin-left:0}
+.btn.ghost{margin-top:12px}
+.go .btn{width:100%}
+.opt{padding:20px}
+}
+@media (max-height:520px) and (orientation:landscape){
+.hero{min-height:0;padding:110px 0 56px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
